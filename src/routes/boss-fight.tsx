@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { BossFightPage } from '@/features/boss-fight/components/BossFightPage';
+export const Route=createFileRoute('/boss-fight')({head:()=>({meta:[{title:'Gloon the Slug · Pip & Python Boss Fight'},{name:'description',content:'Face Gloon in the moonlit mushroom swamp. Fight with Pip and the Python Stones earned in your coding trials.'},{property:'og:title',content:'Gloon the Slug · Pip & Python'},{property:'og:description',content:'A magical boss battle with bite, tail, wind and Python Stone spells.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:BossFightPage});

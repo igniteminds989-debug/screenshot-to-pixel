@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Boss fight architecture
+- Keep combat rules and timed action tokens in the pure TypeScript engine; the canvas draws mutable state while React receives HUD snapshots at most every 65ms to avoid per-frame rerenders.
+- Keep all uploaded artwork in CDN asset pointers and preload trimmed, feet-anchored canvas sprites before gameplay so pose changes remain stable.
+- Keep single-player lesson results device-local; no account, cross-device save, or existing coding-task service is present in this starter project.
+- Use `/` and `/boss-fight` for the same arena, with `/path` as the local progress return screen; lesson entry checks completed tasks unless explicitly in practice mode.
+- Preserve the URL-gated `?debug=1` panel and `window.__bossFight` simulation hook for deterministic browser checks; never expose the hook without that query flag.
+- Use the existing supplied slam art for the missing roar and the supplied fierce strike art for the missing regenerated tail-whip; replace these registry entries when the actual missing images arrive.

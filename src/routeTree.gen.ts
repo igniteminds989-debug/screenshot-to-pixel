@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BossFightRouteImport } from './routes/boss-fight'
+import { Route as PathRouteImport } from './routes/path'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BossFightRoute = BossFightRouteImport.update({
+  id: '/boss-fight',
+  path: '/boss-fight',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PathRoute = PathRouteImport.update({
+  id: '/path',
+  path: '/path',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/boss-fight': typeof BossFightRoute
+  '/path': typeof PathRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/boss-fight': typeof BossFightRoute
+  '/path': typeof PathRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/boss-fight': typeof BossFightRoute
+  '/path': typeof PathRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/boss-fight' | '/path'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/boss-fight' | '/path'
+  id: '__root__' | '/' | '/boss-fight' | '/path'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BossFightRoute: typeof BossFightRoute
+  PathRoute: typeof PathRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/boss-fight': {
+      id: '/boss-fight'
+      path: '/boss-fight'
+      fullPath: '/boss-fight'
+      preLoaderRoute: typeof BossFightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/path': {
+      id: '/path'
+      path: '/path'
+      fullPath: '/path'
+      preLoaderRoute: typeof PathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BossFightRoute: BossFightRoute,
+  PathRoute: PathRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
